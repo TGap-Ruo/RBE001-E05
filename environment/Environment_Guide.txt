@@ -1,0 +1,24 @@
+Environment guide
+运行环境说明
+
+1. Extract the entire Programs folder before use. Open Programs and double-click START.cmd; choose a language, then follow the menu number in your lab guide. Do not run it inside the ZIP file.
+1. 使用前完整解压 Programs 文件夹，打开 Programs，双击 START.cmd，选择界面语言，再按实验教程选择菜单编号。不要在压缩包内直接运行。
+
+2. This package includes its Python environments for Windows x64. Keep the folder structure unchanged. You do not need to install Python, Docker or CUDA to use the supplied classroom programs. If startup fails, show the message to the TA or instructor.
+2. 本包自带 Windows x64 使用的 Python 环境，请保持文件夹结构不变。运行配套课堂程序不需要另装 Python、Docker 或 CUDA。启动失败时，把提示给 TA 或老师看。
+
+3. For YOLOE, choose menu 15 in START.cmd, then select S, M, L or X. The four model files are included in models. Compare their detections and processing time on the same scene. CPU speed depends on your computer.
+3. 使用 YOLOE 时，在 START.cmd 中选择菜单15，再选择 S、M、L 或 X。四种模型文件均在 models 中。用相同场景比较识别结果和处理时间；CPU 运行速度取决于电脑。
+
+4. Keep runtime, runtime_yolo and yolo_addons as separate folders; do not merge or rename them. START.cmd selects the appropriate environment automatically. Keep ready_app, ready_source, code, models and data with them when copying Programs.
+4. 保留 runtime、runtime_yolo 和 yolo_addons 三个独立文件夹，不合并或改名；START.cmd 会自动选择所需环境。复制 Programs 时，同时保留 ready_app、ready_source、code、models 和 data。
+
+5. Before firmware uploading, copy all contents of firmware/package1 into a writable folder with no Chinese characters, such as D:\XLoader. Both XLoader.exe and the selected .hex file must have paths with no Chinese characters. Read firmware/package1/Firmware_Upload_Guide.pdf and follow the lab's inspection and power instructions first.
+5. 刷固件前，将 firmware/package1 的全部内容复制到 D:\XLoader 等可写且不含中文的文件夹。XLoader.exe 和所选 .hex 文件的完整路径都不能含中文。先阅读 firmware/package1/Firmware_Upload_Guide.pdf，并遵守实验手册中的检查与供电要求。
+
+Technical information / 技术信息
+The base runtime contains Python 3.12.10 embeddable x64, NumPy 1.26.4, OpenCV 4.10.0.84 and pyserial 3.5. wheels.json records the wheel file hashes. requirements-yolo-lock.txt is a maintenance reference, not an installation task for students. Do not upgrade the bundled environments in place.
+基础环境包含 Python 3.12.10 embeddable x64、NumPy 1.26.4、OpenCV 4.10.0.84 和 pyserial 3.5。wheels.json 记录依赖文件的哈希值；requirements-yolo-lock.txt 供维护参考，不是学生需要执行的安装任务。不要直接升级包内环境。
+
+If a Visual C++ DLL is missing, ask the instructor about the supplied vc_redist.x64.exe. Python's license is in runtime/LICENSE.txt; dependency licenses remain in their dist-info folders, and the YOLOE license is in models/LICENSE-YOLOE.txt.
+缺少 Visual C++ DLL 时，请找老师确认是否需要安装配套的 vc_redist.x64.exe。Python 许可证在 runtime/LICENSE.txt，依赖许可证保留在各自 dist-info 文件夹中，YOLOE 许可证在 models/LICENSE-YOLOE.txt。

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "numpy-1.26.4-cp312-cp312-win_amd64.whl",
+    "sha256": "08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818"
+  },
+  {
+    "file": "opencv_python-4.10.0.84-cp37-abi3-win_amd64.whl",
+    "sha256": "32dbbd94c26f611dc5cc6979e6b7aa1f55a64d6b463cc1dcd3c95505a63e48fe"
+  },
+  {
+    "file": "pyserial-3.5-py2.py3-none-any.whl",
+    "sha256": "c4451db6ba391ca6ca299fb3ec7bae67a5c55dde170964c7a14ceefec02f2cf0"
+  }
+]

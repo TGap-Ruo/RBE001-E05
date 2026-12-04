@@ -1,0 +1,8 @@
+# macOS / Linux 基础依赖 — 与 Windows 自带 runtime 等价
+# Base dependencies for macOS and Linux; equivalent to the bundled Windows runtime.
+# Windows 版本固定为 numpy 1.26.4 / opencv 4.10.0.84 / pyserial 3.5，此处允许小幅浮动。
+numpy>=1.26,<3
+opencv-python>=4.10,<5
+pyserial>=3.5,<4
+PySide6>=6.6,<7
+pytest>=8,<9

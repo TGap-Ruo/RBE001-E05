@@ -1,0 +1,42 @@
+# 运行环境与依赖（体积巨大，按 requirements 重建即可）
+.venv/
+.venv_yolo/
+runtime/
+runtime_yolo/
+
+# 离线安装包与二进制（Windows wheel、VC 运行库、arduino-cli）
+environment/wheels/
+environment/vc_redist.x64.exe
+environment/tools/arduino-cli
+
+# 构建产物
+ready_app/
+ready_source/build/macos-work/
+ready_source/build/portable-work/
+*.spec.bak
+
+# 模型权重（按文档下载）
+models/
+yolo_addons/
+
+# 厂商固件工具包（XLoader.exe 等，属于随箱资料，不是我们的代码）
+firmware/
+
+# 运行时数据
+data/demo/
+data/yolo_settings/
+language.txt
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# 内部工作记录
+.workbuddy/

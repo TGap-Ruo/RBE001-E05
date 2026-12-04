@@ -1,0 +1,7 @@
+# macOS / Linux YOLOE 依赖 — 仅在运行菜单 15 时需要
+# YOLO dependencies for macOS and Linux; only needed for menu 15.
+# 注意：包内 yolo_addons 实际为 ultralytics 8.4.150，而 requirements-yolo.txt 写 8.3.40。
+# 以 8.4.x 为准，因为 yoloe-*-pf 权重需要 8.4 才可加载。
+torch>=2.4
+torchvision>=0.19
+ultralytics>=8.4,<9
