@@ -108,12 +108,17 @@ class CameraLabel(QLabel):
         self._rescale()
 
     def _rescale(self) -> None:
-        if self._pixmap is not None:
-            self.setPixmap(
-                self._pixmap.scaled(
-                    self.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation
-                )
-            )
+        if self._pixmap is None:
+            return
+        # 按设备像素比缩放：否则在视网膜屏上会被放大再裁切，画面既糊又缺一块。
+        # Scale by the device pixel ratio; without this the preview is upscaled and clipped on HiDPI.
+        ratio = max(1.0, self.devicePixelRatioF())
+        target = self.size() * ratio
+        scaled = self._pixmap.scaled(
+            target, Qt.KeepAspectRatio, Qt.SmoothTransformation
+        )
+        scaled.setDevicePixelRatio(ratio)
+        self.setPixmap(scaled)
 
 
 class MainWindow(QMainWindow):
@@ -1753,7 +1758,10 @@ class MainWindow(QMainWindow):
                 w = h = 80
             colour = colours.get(item["bin"], (200, 200, 200))
             cv2.rectangle(view, (x, y), (x + w, y + h), colour, 2)
-            text = f"{item['label'] or '?'} {item['confidence']:.2f} → {self._t(BIN_LABELS[item['bin']])}"
+            # putText 只支持 ASCII：箭头和中文都会变成问号，所以这里固定用英文标签。
+            # cv2.putText is ASCII-only, so the overlay text stays in English.
+            tag = "RECYCLABLE" if item["bin"] == RECYCLABLE else "OTHER"
+            text = f"{item['label'] or '?'} {item['confidence']:.2f} -> {tag}"
             cv2.putText(
                 view,
                 text,

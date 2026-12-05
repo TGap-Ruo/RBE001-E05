@@ -22,6 +22,14 @@ ZONE_NAMES: dict[str, str] = {
     NON_RECYCLABLE: "不可回收",
 }
 
+# OpenCV 的 putText 只支持 ASCII，中文会画成问号，所以画面标注固定用英文。
+# cv2.putText only renders ASCII; Chinese would come out as question marks.
+DRAW_LABELS: dict[str, str] = {
+    UNCLASSIFIED: "UNCLASSIFIED",
+    RECYCLABLE: "RECYCLABLE",
+    NON_RECYCLABLE: "NON-RECYCLABLE",
+}
+
 # OpenCV 的色相范围是 0–179；红色跨越 0 两端，所以要两段。
 # OpenCV hue runs 0-179; red wraps around zero, hence two ranges.
 HUE_RANGES: dict[str, list[tuple[int, int]]] = {
@@ -131,6 +139,24 @@ def annotate(frame: np.ndarray, markers: dict[str, dict]) -> np.ndarray:
         x, y, w, h = item["box"]
         colour = colours.get(name, (200, 200, 200))
         cv2.rectangle(view, (x, y), (x + w, y + h), colour, 3)
-        label = f"{ZONE_NAMES.get(name, name)}"
-        cv2.putText(view, label, (x, max(24, y - 10)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, colour, 2)
+        label = DRAW_LABELS.get(name, name)
+        # 标签画在框内并加底色：画在框外会压到标记纸的图案，看起来像被裁掉。
+        # Draw the caption inside the box with a filled background, so it cannot look clipped.
+        size, base = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
+        ty = y + size[1] + 12
+        # 贴边的标记要把标签夹回画面内，否则文字会被裁掉。
+        # Clamp the caption inside the frame so edge markers never lose their text.
+        tx = min(x, view.shape[1] - size[0] - 16)
+        tx = max(0, tx)
+        cv2.rectangle(view, (tx, y), (tx + size[0] + 14, ty + 6), colour, -1)
+        cv2.putText(
+            view,
+            label,
+            (tx + 7, ty),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (255, 255, 255),
+            2,
+            cv2.LINE_AA,
+        )
     return view
